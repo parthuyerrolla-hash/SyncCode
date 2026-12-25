@@ -1,4 +1,5 @@
 # SyncCode
+[Live guest demo](https://software-fieldwork.linencucumber17.chatgpt.site/SyncCode/) · [Video](https://software-fieldwork.linencucumber17.chatgpt.site/SyncCode/demo.mp4) · [Portfolio](https://software-fieldwork.linencucumber17.chatgpt.site/)
 
 ## Problem
 
