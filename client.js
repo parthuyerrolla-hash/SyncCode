@@ -67,7 +67,8 @@ function openFile(key) {
     parent: $("#editor"),
     doc: doc.getText(key).toString(),
     extensions: [
-      basicSetup, EditorView.lineWrapping,
+      basicSetup,
+      EditorView.lineWrapping,
       javascript(),
       EditorView.editable.of(writable()),
       ...(writable()
@@ -79,10 +80,22 @@ function openFile(key) {
   tabs();
 }
 function tabs() {
+  const editor = $("#editor");
+  const path = files.get(current) || "Workspace";
+  editor.dataset.file = path;
+  editor.dataset.info =
+    view.state.doc.lines +
+    " lines    ·    " +
+    files.size +
+    (files.size === 1 ? " file" : " files") +
+    "    ·    UTF-8";
   $("nav").replaceChildren();
   for (let [key, path] of files) {
     let b = button("nav", path, () => openFile(key));
-    if (key === current) b.className = "active";
+    if (key === current) {
+      b.className = "active";
+      b.setAttribute("aria-current", "page");
+    }
   }
 }
 function sync() {

@@ -7,6 +7,8 @@ Simultaneous edits can overwrite work or leave collaborators with inconsistent f
 
 ## Try it
 
+The editor and room chat share the workspace on wide screens and stack on smaller screens. The editor shows the current file path, line count and project file count. Open a second tab from the browser demo to work in the same room.
+
 The guest version connects tabs of the same browser. Cross-device editing and server-enforced roles require the Node server.
 
 Open a demo workspace and bookmark the owner URL privately. Invite an editor or viewer in another tab on the same computer. Edit JavaScript, create a checkpoint, chat and download the files. Start a new project for a fresh demo. Use Ctrl-F for search and replace and Ctrl-Space for completions.
