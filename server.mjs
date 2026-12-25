@@ -58,8 +58,10 @@ const server = http.createServer((req, res) => {
   );
   res.end(readFileSync("public" + path));
 });
-const wss = new WebSocketServer({ server, maxPayload: 4e6 });
+const wss = new WebSocketServer({ server, maxPayload: Number(process.env.MAX_MESSAGE_BYTES || 4e6) });
 wss.on("connection", (ws, req) => {
+  // ws can emit errors during the close handshake, even for rejected guests.
+  ws.on("error", () => ws.terminate());
   let [, room, token] = req.url.split("/");
   let row = db.prepare("SELECT * FROM rooms WHERE room=?").get(room);
   let role = ["owner", "editor", "viewer"].find((k) => row && row[k] === token);

@@ -8,7 +8,7 @@ test("five simultaneous edits converge and viewer updates are ignored", async (t
   const port = 43171,
     host = "127.0.0.1:" + port;
   const child = spawn(process.execPath, ["server.mjs"], {
-    env: { ...process.env, PORT: port, HOST: "127.0.0.1", DB_PATH: ":memory:" },
+    env: { ...process.env, PORT: port, HOST: "127.0.0.1", DB_PATH: ":memory:", MAX_MESSAGE_BYTES: "8192" },
     stdio: "inherit",
   });
   t.after(() => child.kill());
@@ -22,6 +22,17 @@ test("five simultaneous edits converge and viewer updates are ignored", async (t
     } catch {}
   }
   assert.ok(path);
+  await t.test("a rejected guest cannot take the server down during close", async () => {
+    const rejected = new WebSocket("ws://" + host + "/invalid/guest");
+    await new Promise((resolve, reject) => {
+      rejected.once("error", reject);
+      rejected.once("open", () => rejected.send(Buffer.alloc(8193)));
+      rejected.once("close", resolve);
+    });
+    const response = await fetch("http://" + host + "/new", {method: "POST"});
+    assert.equal(response.status, 200);
+    assert.equal(child.exitCode, null);
+  });
   let room = path.split("/")[0],
     links;
   async function join(path) {

@@ -58,3 +58,9 @@ Run `npm ci && npm run build && npm test`. The test uses an isolated database. M
 ## Limitations and next steps
 
 Room links are bearer credentials. Anyone with one receives its role. Use trusted participants and avoid sensitive code. Offline edits require a previously open tab. Revocation cannot erase downloaded copies. Add account-based identities, update validation, quotas and TLS before public deployment.
+
+## Reliability and authorship
+
+A per-socket error handler terminates a failed connection even while the server is rejecting a guest. The regression uses a reduced message limit and checks that a second room can still be created. This does not test sustained loads or memory pressure.
+
+OpenAI Codex assisted with implementation, tests, documentation and deployment. Commits retain their actual timestamps.
