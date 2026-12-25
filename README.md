@@ -25,7 +25,9 @@ The first installation requires internet access. The default native database is 
 
 ## Demo
 
-[66-second captioned walkthrough](docs/walkthrough.mp4) · [Test output](docs/test-results.txt)
+The recording shows two sessions connected to the Node.js server. The hosted demo uses tabs in the same browser.
+
+[Captioned walkthrough](docs/walkthrough.mp4) · [Test output](docs/test-results.txt)
 
 ![Demo screen](docs/1.png)
 
