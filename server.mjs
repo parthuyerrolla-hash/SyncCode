@@ -54,7 +54,7 @@ const server = http.createServer((req, res) => {
       ? "text/javascript"
       : path.endsWith("css")
         ? "text/css"
-        : "text/html",
+        : path.endsWith("png") ? "image/png" : "text/html",
   );
   res.end(readFileSync("public" + path));
 });
